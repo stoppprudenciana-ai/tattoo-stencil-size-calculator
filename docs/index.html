@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Printable Tattoo Stencil Size &amp; 5×5 Multi-Sheet A4/Letter PDF Calculator</title>
+  <meta name="description" content="Calculate exact cm/inch physical dimensions and 1x1 to 5x5 multi-page A4/US Letter overlap grids for printable tattoo stencils without OS Fit-to-Page shrinkage." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Open-Source Studio Sizing Utility · MIT License</span>
+      <h1>Printable Tattoo Stencil Size &amp; 5&times;5 Multi-Sheet A4 / US Letter Calculator</h1>
+      <p>Eliminate the 6–9% accidental shrinkage caused by macOS Preview, Windows print dialogs, and iOS AirPrint <em>Fit-to-Page</em> defaults. Compute exact 300 DPI pixel bounds and multi-page R1C1 overlap grids instantly, or export ready-to-print 300 DPI PDF 1.4 sheets inside the <a href="https://www.tattoostencilmakerai.com/tattoo-size-calculator">Stencora AI Tattoo Size &amp; Multi-Sheet Calculator</a>.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Live Centimeter / Inch Multi-Sheet Tiling Calculator</h2>
+      <div class="grid2">
+        <div><label>Target Tattoo Width (cm)</label><input id="tw" type="number" value="36" min="2" max="95" step="0.5" oninput="runGrid()" /></div>
+        <div><label>Target Tattoo Height (cm)</label><input id="th" type="number" value="52" min="2" max="115" step="0.5" oninput="runGrid()" /></div>
+      </div>
+      <div class="grid2" style="margin-top:12px;">
+        <div>
+          <label>Carrier / Paper Format</label>
+          <select id="paper" onchange="runGrid()">
+            <option value="A4">A4 / Spirit A4 Thermal Carrier (210 &times; 297 mm)</option>
+            <option value="Letter">US Letter / Spirit 8.5&times;11" Thermal (215.9 &times; 279.4 mm)</option>
+          </select>
+        </div>
+        <div><label>Seam Overlap Margin (mm)</label><input id="ov" type="number" value="10" min="5" max="20" oninput="runGrid()" /></div>
+      </div>
+      <div id="gridOut" class="card" style="background:#0e0d16;margin-top:16px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Free Embeddable Size Calculator for Tattoo Studio Websites</h2>
+      <p>Tattoo studios, apprentice blogs, and supply shops can embed the interactive calculator free of charge:</p>
+      <pre style="background:#09080d;padding:14px;border-radius:10px;overflow-x:auto;border:1px solid var(--border);color:#e9d5ff;">&lt;iframe src="https://www.tattoostencilmakerai.com/embed/tattoo-size-calculator" width="100%" height="640" style="border:0;border-radius:16px;" loading="lazy" title="Tattoo Stencil Size Calculator"&gt;&lt;/iframe&gt;</pre>
+    </section>
+
+    <section>
+      <h2>3. Essential Printable Stencil &amp; Workflow Guides</h2>
+      <ul>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/printable-tattoo-stencils">Printable Tattoo Stencils: True-to-Size A4 &amp; Letter Templates</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/how-to-make-a-large-tattoo-stencil">How to Make a Large Back or Full-Sleeve Tattoo Stencil (Up to 5&times;5 Sheets)</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/how-to-size-a-tattoo-stencil">How to Size a Tattoo Stencil True to Centimeters &amp; Inches</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/how-to-print-a-tattoo-stencil">How to Print a Tattoo Stencil: Carrier Sheet &amp; Mirror-Flip Checklist</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/convert-image-to-tattoo-stencil">How to Convert Any Image to a Tattoo Stencil in 30 Seconds</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/free-tattoo-stencil-maker">Online Tattoo Stencil Maker (Zero-Login Reference Photo Preview)</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/vs/tattstencil">TattStencil vs Stencora AI: 4K Hatching &amp; Multi-Sheet PDF Comparison</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/procreate-tattoo-stencil">Procreate Manual Stencil Tracing vs Automated 1-Bit Thermal Conversion</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/ai-tattoo-generator-vs-stencil-maker">AI Tattoo Generator vs Reference-Locked Tattoo Stencil Maker</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/blog/best-tattoo-stencil-app">Best Tattoo Stencil Apps &amp; Browser Workstations Reviewed</a></li>
+        <li><a href="https://www.tattoostencilmakerai.com/tattoo-statistics">Tattoo Studio Stencil Prep Time &amp; Chair-Hour Economics Benchmark</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Open-source tool by Stencora Studio Open Lab · <a href="https://stoppprudenciana-ai.github.io/tattoo-stencil-thermal-dpi-benchmark/">203 vs 300 DPI Printer Benchmark</a> · <a href="https://stoppprudenciana-ai.github.io/tattoo-limb-warp-blueprints/">48 Anatomical Limb Warp Blueprints</a>.
+    </footer>
+  </div>
+  <script>
+    function runGrid() {
+      var w = parseFloat(document.getElementById('tw').value || '36');
+      var h = parseFloat(document.getElementById('th').value || '52');
+      var p = document.getElementById('paper').value;
+      var ov = parseFloat(document.getElementById('ov').value || '10');
+      var pw = p === 'Letter' ? 215.9 : 210;
+      var ph = p === 'Letter' ? 279.4 : 297;
+      var uw = pw - 16 - ov;
+      var uh = ph - 16 - ov;
+      var cols = Math.min(5, Math.max(1, Math.ceil((w * 10) / uw)));
+      var rows = Math.min(5, Math.max(1, Math.ceil((h * 10) / uh)));
+      var inW = (w / 2.54).toFixed(2);
+      var inH = (h / 2.54).toFixed(2);
+      document.getElementById('gridOut').innerHTML =
+        '<strong>Physical Dimensions:</strong> ' + w + ' &times; ' + h + ' cm (' + inW + '" &times; ' + inH + '")<br/>' +
+        '<strong>Recommended Sheet Grid:</strong> ' + cols + ' &times; ' + rows + ' (' + (cols * rows) + ' ' + p + ' sheets with ' + ov + ' mm ALIGN seams &amp; 3.5 mm corner crosshairs)<br/>' +
+        '<strong>300 DPI Master Canvas:</strong> ' + Math.round(w / 2.54 * 300) + ' &times; ' + Math.round(h / 2.54 * 300) + ' px.';
+    }
+    runGrid();
+  </script>
+</body>
+</html>
