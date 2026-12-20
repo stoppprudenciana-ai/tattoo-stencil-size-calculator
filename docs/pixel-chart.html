@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stencil pixel chart for 203 and 300 DPI</title>
+<meta name="description" content="Choose the length of one edge after cropping. The last two columns give the pixel count for that edge at one pixel per printer dot.">
+<style>
+* { box-sizing:border-box }
+body { background:#0c0b11; color:#faf9ff; margin:0 auto; max-width:44rem; padding:24px 16px; font:16px/1.5 system-ui,sans-serif }
+h1 { margin:14px 0; font-size:clamp(1.65rem,5vw,2.1rem); letter-spacing:-.03em; line-height:1.2 }
+p { color:#d4d2de; margin:14px 0 }
+a { display:inline-flex; align-items:center; min-height:44px; color:#d7b6ff; text-underline-offset:4px }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; text-align:left; font-size:clamp(14px,3vw,16px) }
+td,th { padding:9px 7px; border-bottom:1px solid #423b52 }
+th { background:#29203b }
+aside { border:1px solid #625378; border-radius:12px; padding:14px; margin-top:12px; line-height:2 }
+@media print { @page { margin:14mm } body,p,th { background:white; color:black; font-size:10pt } body { padding:0 } h1 { font-size:18pt } a { display:none } td,th { padding:5pt } }
+</style>
+</head>
+<body>
+<main>
+<a href="./">← Back to the calculator</a>
+<h1>Stencil pixel chart for 203 and 300 DPI</h1>
+<p>Choose the length of one edge after cropping. The last two columns give the pixel count for that edge at one pixel per printer dot.</p>
+<a href="./pixel-chart.csv" download>Download the table (CSV)</a>
+<table aria-label="Stencil pixel chart for 203 and 300 DPI">
+<thead><tr><th scope="col">cm</th><th scope="col">in</th><th scope="col">203 DPI</th><th scope="col">300 DPI</th></tr></thead>
+<tbody>
+<tr><td>2.54</td><td>1</td><td>203</td><td>300</td></tr>
+<tr><td>5</td><td>1.97</td><td>400</td><td>591</td></tr>
+<tr><td>5.08</td><td>2</td><td>406</td><td>600</td></tr>
+<tr><td>7.62</td><td>3</td><td>609</td><td>900</td></tr>
+<tr><td>10</td><td>3.94</td><td>799</td><td>1181</td></tr>
+<tr><td>10.16</td><td>4</td><td>812</td><td>1200</td></tr>
+<tr><td>12.7</td><td>5</td><td>1015</td><td>1500</td></tr>
+<tr><td>15.24</td><td>6</td><td>1218</td><td>1800</td></tr>
+<tr><td>20</td><td>7.87</td><td>1598</td><td>2362</td></tr>
+<tr><td>25.4</td><td>10</td><td>2030</td><td>3000</td></tr>
+</tbody>
+</table>
+<p>Multiply inches by DPI, or divide cm by 2.54 before multiplying. Round to the nearest pixel at the end. The inch column is rounded for display.</p>
+<p>For 4 × 6 inches at 300 DPI, target 1,200 × 1,800 pixels. If a crop leaves 800 × 1,200 pixels, that same print has 200 pixels per inch. Enlarging the file cannot restore missing detail.</p>
+<aside aria-label="Notes for printouts">Cropped image __________ × __________ px &nbsp; &nbsp; Final size __________ × __________ in</aside>
+<p><a href="https://www.tattoostencilmakerai.com/blog/tattoo-stencil-size-chart-pixels">See the photo crop example and calculator at Stencora AI</a></p>
+</main>
+</body>
+</html>

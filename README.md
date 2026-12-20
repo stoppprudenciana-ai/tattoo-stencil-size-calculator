@@ -1,5 +1,7 @@
 # Printable Tattoo Stencil Size & 5×5 Multi-Sheet PDF Tiling Calculator
 
+[Stencil pixel chart for 203 and 300 DPI](https://stoppprudenciana-ai.github.io/tattoo-stencil-size-calculator/pixel-chart.html) · [Download CSV](docs/pixel-chart.csv)
+
 Zero-dependency JavaScript calculator and interactive studio web utility for computing exact millimeter/centimeter/inch tattoo stencil dimensions and multi-page A4/Letter grids (from `1×1` single sheets up to `5×5` 25-page full-back compositions with `10 mm` overlap crosshairs).
 
 - **Interactive Dofollow Web Calculator**: https://stoppprudenciana-ai.github.io/tattoo-stencil-size-calculator/
